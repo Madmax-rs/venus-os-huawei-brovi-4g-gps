@@ -1,0 +1,1 @@
+ACTION=="add", SUBSYSTEM=="usb", ATTRS{idVendor}=="12d1", ATTRS{idProduct}=="1f01", RUN+="/bin/sh -c 'echo 12d1:1f01:i > /sys/module/usb_storage/parameters/quirks; /data/huawei_modeswitch.py'"
