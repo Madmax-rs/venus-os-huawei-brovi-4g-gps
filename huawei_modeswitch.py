@@ -44,7 +44,7 @@ def switch_huawei():
             pass
 
     # 4. Modem- & GPS-Dienst starten, falls noch nicht aktiv
-    res = subprocess.run(["pgrep", "-f", "huawei_modem.py"], stdout=subprocess.DEVNULL)
+    res = subprocess.run(["pgrep", "-f", "[h]uawei_modem.py"], stdout=subprocess.DEVNULL)
     if res.returncode != 0 and os.path.exists("/data/huawei_modem.py"):
         subprocess.Popen(
             ["python3", "/data/huawei_modem.py"],
