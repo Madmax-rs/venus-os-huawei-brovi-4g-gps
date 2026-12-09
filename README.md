@@ -37,3 +37,31 @@ pkill -f huawei_modem
 rm -rf /data/huawei_modem.py /data/huawei_modeswitch.py /data/udev/99-brovi-4g.rules /etc/udev/rules.d/99-brovi-4g.rules
 sed -i '/huawei_modem.py/d;/huawei_modeswitch.py/d;/99-brovi-4g.rules/d;/12d1:1f01/d' /data/rc.local
 ```
+
+
+---
+
+# English Documentation
+
+## Venus OS – Huawei / Brovi E3372-325 4G Stick (Auto-Modeswitch, Live Signal & Cell-ID GPS)
+
+This project enables automatic, dependency-free operation of the **Brovi / Huawei E3372-325 LTE USB stick** (and compatible HiLink sticks like `12d1:1f01` → `12d1:155e`) on **Victron Venus OS** devices (such as Raspberry Pi or Cerbo GX) at a fraction of the cost of official Victron modems.
+
+### Key Features
+1. **Dependency-free USB Modeswitch:** Uses a native Python `ioctl` call and kernel quirks to switch the stick from CD-ROM mode to HiLink network mode automatically on boot without eject errors.
+2. **Live Signal Display (`com.victronenergy.modem`):** Reads signal bars, network type, carrier, and roaming status from `192.168.8.1` for display in GUI v1, GUI v2, and the VRM Portal.
+3. **Cell-Tower Positioning (Cell-ID GPS):** Derives approximate coordinates (~200m–2km accuracy based on cell density) via `api.mylnikov.org` for the VRM map when no physical GPS is present.
+4. **Automatic Real GPS Fallback:** Automatically prioritizes dedicated USB GPS receivers when plugged in and falls back to Cell-ID GPS when removed.
+5. **100% Update & Reboot Safe:** Persists across Venus OS firmware updates via `/data` storage.
+
+### Quick Installation (One-Liner via SSH)
+```bash
+curl -sSL https://raw.githubusercontent.com/Madmax-rs/venus-os-huawei-brovi-4g-gps/main/install.sh | bash
+```
+
+### Maintenance & Uninstallation
+* **Check status:** `pgrep -af huawei_modem`
+* **Remove everything:** `pkill -f huawei_modem` followed by cleaning up scripts and udev rules from `/data` and `/etc/udev/rules.d/`.
+
+### Credits
+Created and tested on real Victron hardware by **Madmax-rs** with AI assistance.
