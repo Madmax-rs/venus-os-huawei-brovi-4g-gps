@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import sys
+import os
 import re
+import time
 import json
 import urllib.request
 import http.cookiejar
@@ -17,6 +19,19 @@ IP = '192.168.8.1'
 GPS_SERVICE = 'com.victronenergy.gps.ttyUSB98'
 last_cell = None
 cached_gps = (0.0, 0.0, 0)
+
+def is_stick_present():
+    if os.path.exists('/sys/class/net/usb0'):
+        return True
+    try:
+        with open('/proc/net/route', 'r') as f:
+            for line in f:
+                parts = line.split()
+                if len(parts) >= 3 and parts[1] == '0008A8C0':
+                    return True
+    except Exception:
+        pass
+    return False
 
 def has_real_gps(bus):
     try:
@@ -101,12 +116,27 @@ def get_huawei_all(real_gps_active):
 
         return csq, operator, ntype, ppp, reg, roaming, cached_gps
     except Exception:
-        return 0, 'Kein Empfang', '', 0, 0, 0, cached_gps
+        return None
 
 def main():
+    sys_bus = dbus.SystemBus()
+    if sys_bus.name_has_owner('com.victronenergy.modem'):
+        sys.exit(0)
+
+    # Warten bis der Stick nach dem Einstecken unter 192.168.8.1 erreichbar ist (max. 30s)
+    initial_data = None
+    for _ in range(15):
+        initial_data = get_huawei_all(False)
+        if initial_data is not None:
+            break
+        time.sleep(2)
+
+    if initial_data is None:
+        sys.exit(0)
+
     m = VeDbusService('com.victronenergy.modem', register=False)
     m.add_path('/Mgmt/ProcessName', __file__)
-    m.add_path('/Mgmt/ProcessVersion', '1.4')
+    m.add_path('/Mgmt/ProcessVersion', '1.5')
     m.add_path('/Mgmt/Connection', 'Huawei HiLink')
     m.add_path('/DeviceInstance', 0)
     m.add_path('/ProductId', 0xB011)
@@ -129,7 +159,7 @@ def main():
     gps_bus = dbus.bus.BusConnection(dbus.bus.BusConnection.TYPE_SYSTEM)
     g = VeDbusService(GPS_SERVICE, bus=gps_bus, register=False)
     g.add_path('/Mgmt/ProcessName', __file__)
-    g.add_path('/Mgmt/ProcessVersion', '1.4')
+    g.add_path('/Mgmt/ProcessVersion', '1.5')
     g.add_path('/Mgmt/Connection', 'Huawei Cell-ID')
     g.add_path('/DeviceInstance', 288)
     g.add_path('/ProductId', 0xB000)
@@ -145,9 +175,12 @@ def main():
     g.add_path('/Course', 0.0)
     g.register()
 
-    def update():
+    loop = GLib.MainLoop()
+    state = {'fails': 0}
+
+    def apply_data(data):
         real_gps = has_real_gps(gps_bus)
-        csq, op, ntype, ppp, reg, roam, (lat, lon, fix) = get_huawei_all(real_gps)
+        csq, op, ntype, ppp, reg, roam, (lat, lon, fix) = data
         m['/SignalStrength'] = csq
         m['/NetworkName'] = op
         m['/NetworkType'] = ntype
@@ -165,11 +198,29 @@ def main():
             g['/NrOfSatellites'] = 6 if fix else 0
             g['/Position/Latitude'] = lat
             g['/Position/Longitude'] = lon
+
+    def update():
+        if not is_stick_present():
+            loop.quit()
+            return False
+
+        real_gps = has_real_gps(gps_bus)
+        data = get_huawei_all(real_gps)
+        if data is None:
+            state['fails'] += 1
+            if state['fails'] >= 2:
+                loop.quit()
+                return False
+            return True
+
+        state['fails'] = 0
+        apply_data(data)
         return True
 
-    update()
-    GLib.timeout_add(5000, update)
-    GLib.MainLoop().run()
+    apply_data(initial_data)
+    GLib.timeout_add(3000, update)
+    loop.run()
+    sys.exit(0)
 
 if __name__ == '__main__':
     main()
