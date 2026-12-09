@@ -21,10 +21,8 @@ Der **Brovi / Huawei E3372-325** ist eine extrem günstige und zuverlässige Alt
 ## Schnellinstallation (Einzeiler per SSH)
 
 ```bash
-curl -sSL https://githubusercontent.com | bash
+curl -sSL https://raw.githubusercontent.com/Madmax-rs/venus-os-huawei-brovi-4g-gps/main/install.sh | bash
 ```
-
-*(Hinweis: Ersetze `DEIN-BENUTZERNAME` vor dem Ausführen mit deinem GitHub-Benutzernamen.)*
 
 ## Wartung & Deinstallation
 
