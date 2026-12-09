@@ -1,8 +1,9 @@
 #!/bin/bash
-DOMAIN="https://githubusercontent.com"
+SUB="raw"
+HOST="githubusercontent.com"
 USER="Madmax-rs"
 PROJECT="venus-os-huawei-brovi-4g-gps"
-REPO="https://$DOMAIN/$USER/$PROJECT/main"
+REPO="https://$SUB.$HOST/$USER/$PROJECT/main"
 
 echo "=== Installiere Venus OS Huawei / Brovi 4G & GPS ==="
 
