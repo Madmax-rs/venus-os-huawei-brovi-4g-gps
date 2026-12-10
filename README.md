@@ -1,8 +1,9 @@
 # venus-os-huawei-brovi-4g-gps
 Integrates Huawei HiLink 4G/LTE USB modems into Victron Venus OS (GUI v1 &amp; v2) with live signal bars, operator info, and Cell-ID fallback GPS for VRM Portal
 
-1. German
-2. English
+<p align="left">
+  <img src="Images/gui-v2-4G.png" alt="Venus OS huawei brovi 4g gps" width="75%">
+</p>
 
 # Venus OS – Huawei / Brovi E3372-325 4G Stick (Auto-Modeswitch, Live-Signal & Cell-ID GPS)
 
