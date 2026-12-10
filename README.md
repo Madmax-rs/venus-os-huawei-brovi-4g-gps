@@ -1,13 +1,8 @@
-# venus-os-huawei-brovi-4g-gps
-Integrates Huawei HiLink 4G/LTE USB modems into Victron Venus OS (GUI v1 &amp; v2) with live signal bars, operator info, and Cell-ID fallback GPS for VRM Portal
-
+# Venus OS – Huawei / Brovi E3372-325 4G Stick (Auto-Modeswitch, Live-Signal & Cell-ID GPS)
 <p align="left">
   <img src="Images/gui-v2-4G.png" alt="Venus OS huawei brovi 4g gps" width="75%">
 </p>
-
-# Venus OS – Huawei / Brovi E3372-325 4G Stick (Auto-Modeswitch, Live-Signal & Cell-ID GPS)
-
-Dieses Projekt macht den **Brovi / Huawei E3372-325 LTE-USB-Stick** (und kompatible HiLink-Sticks mit ID `12d1:1f01` → `12d1:155e`) vollautomatisch und **ohne zusätzliche Pakete** unter **Victron Venus OS** (Raspberry Pi / Cerbo GX) nutzbar.
+Dieses Projekt macht den Brovi / Huawei E3372-325 LTE-USB-Stick vollautomatisch und ohne zusätzliche Pakete unter Victron Venus OS (Raspberry Pi / Cerbo GX) nutzbar. (Kompatible HiLink-Sticks mit ID `12d1:1f01` → `12d1:155e`) 
 
 ## Warum dieser Stick?
 Der **Brovi / Huawei E3372-325** ist eine extrem günstige und zuverlässige Alternative zum teuren originalen Victron GX LTE 4G-Modem:
